@@ -1,0 +1,3245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc Nghiệm Giáo Dục Chính Trị</title>
+  <style>
+    :root {
+      --bg: #fdf8f8;
+      --surface: #ffffff;
+      --surface-2: #f8f1f1;
+      --text: #111827;
+      --text-muted: #64748b;
+      --border: #ebe1e1;
+      --primary: #b91c1c;
+      --primary-hover: #dc2626;
+      --primary-soft: #fef2f2;
+      --accent: #d97706;
+      --accent-soft: #fffbeb;
+      --accent-border: #f59e0b;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #047857;
+      --danger-bg: #fff1f2;
+      --danger-border: #f43f5e;
+      --danger-text: #be123c;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #b45309;
+    }
+
+    html.dark {
+      --bg: #0a0709;
+      --surface: #151014;
+      --surface-2: #22191f;
+      --text: #f8fafc;
+      --text-muted: #a1a1aa;
+      --border: #2e222a;
+      --primary: #dc2626;
+      --primary-hover: #ef4444;
+      --primary-soft: rgba(220, 38, 38, 0.18);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-border: #f59e0b;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --success-border: #10b981;
+      --success-text: #34d399;
+      --danger-bg: rgba(244, 63, 94, 0.15);
+      --danger-border: #f43f5e;
+      --danger-text: #fb7185;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn-border: #f59e0b;
+      --warn-text: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: clip;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(220, 38, 38, 0.06);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .top-accent-strip {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #b91c1c 0%, #f59e0b 50%, #dc2626 100%);
+    }
+
+    .container {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+    }
+
+    .header-inner {
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .header-inner {
+        padding: 14px 0;
+        gap: 10px;
+      }
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+      color: #fef08a;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    @media (min-width: 640px) {
+      .brand h1 {
+        font-size: 17px;
+      }
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .controls-row {
+        width: auto;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .mode-switch {
+        flex: initial;
+        padding: 4px;
+      }
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 10px;
+      min-height: 44px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .mode-btn {
+        padding: 8px 14px;
+        min-height: 38px;
+        font-size: 13px;
+      }
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .icon-btn {
+        padding: 8px 12px;
+        min-height: 38px;
+        font-size: 13px;
+      }
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .filter-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .search-wrap {
+        flex: 1;
+        min-width: 220px;
+      }
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 40px 10px 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .search-input {
+        font-size: 14px;
+        min-height: 40px;
+      }
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .level-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .level-pills {
+        display: inline-flex;
+        width: auto;
+        padding: 4px;
+      }
+    }
+
+    .level-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      min-height: 40px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .level-btn {
+        min-height: 34px;
+      }
+    }
+
+    .level-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .topic-tabs {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 4px;
+      scrollbar-width: none;
+    }
+
+    .topic-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .topic-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .topic-tab {
+        padding: 7px 14px;
+        min-height: 36px;
+        font-size: 13px;
+      }
+    }
+
+    .topic-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.24);
+    }
+
+    .quiz-bar {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+    }
+
+    .quiz-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        font-size: 13px;
+      }
+    }
+
+    .stat-correct {
+      color: var(--success-text);
+    }
+
+    .stat-wrong {
+      color: var(--danger-text);
+    }
+
+    .stat-rate {
+      color: var(--accent);
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-actions {
+        width: auto;
+      }
+    }
+
+    .progress-track {
+      flex: 1 1 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .progress-track {
+        flex: 0 0 115px;
+      }
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b91c1c 0%, #f59e0b 100%);
+      transition: width 0.25s ease;
+    }
+
+    .btn-shuffle {
+      flex: 1;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .btn-shuffle {
+        flex: initial;
+        padding: 7px 12px;
+        min-height: 36px;
+      }
+    }
+
+    .btn-shuffle:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-wrong-retry {
+      flex: 1;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 9px 12px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .btn-wrong-retry {
+        flex: initial;
+        padding: 7px 12px;
+        min-height: 36px;
+      }
+    }
+
+    .btn-wrong-retry:hover {
+      background: var(--warn-border);
+      color: #ffffff;
+    }
+
+    .btn-wrong-retry:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    main {
+      flex: 1;
+      padding: 16px 0 32px;
+    }
+
+    @media (min-width: 640px) {
+      main {
+        padding: 22px 0 36px;
+      }
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    @media (min-width: 640px) {
+      .meta-bar {
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .questions-list {
+        gap: 16px;
+      }
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (min-width: 640px) {
+      .q-card {
+        border-radius: 16px;
+        padding: 20px;
+      }
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-level {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .q-index {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .q-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      .q-title {
+        margin: 0 0 16px;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+    }
+
+    .q-num {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    @media (min-width: 640px) {
+      .options-list {
+        gap: 10px;
+      }
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .opt-btn {
+        flex-wrap: nowrap;
+        padding: 12px 14px;
+        gap: 12px;
+        line-height: 1.55;
+      }
+    }
+
+    .opt-btn.interactive {
+      cursor: pointer;
+    }
+
+    .opt-btn.interactive:hover,
+    .opt-btn.interactive:active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.72;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--success-border);
+      border-color: var(--success-border);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger-border);
+      border-color: var(--danger-border);
+      color: #ffffff;
+    }
+
+    .opt-text {
+      flex: 1 1 calc(100% - 42px);
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .opt-text {
+        flex: 1;
+      }
+    }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      margin-left: 38px;
+    }
+
+    @media (min-width: 640px) {
+      .opt-tag {
+        font-size: 12px;
+        margin-left: auto;
+        background: transparent;
+        padding: 0;
+      }
+    }
+
+    .opt-btn.correct .opt-tag {
+      color: var(--success-text);
+    }
+
+    .opt-btn.wrong .opt-tag {
+      color: var(--danger-text);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .empty-btn {
+      margin-top: 14px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 11px 18px;
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 0 calc(18px + env(safe-area-inset-bottom));
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+    }
+
+    .footer-credits {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      line-height: 1.55;
+    }
+
+    .footer-copyright {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .footer-credit-gemini {
+      color: var(--text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-actions {
+        width: auto;
+      }
+    }
+
+    .top-link {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--primary);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 12.5px;
+      min-height: 44px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .top-link:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-accent-strip"></div>
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z" />
+            </svg>
+          </div>
+          <h1>Trắc Nghiệm Giáo Dục Chính Trị</h1>
+        </div>
+
+        <div class="controls-row">
+          <div class="mode-switch">
+            <button id="modeReviewBtn" type="button" class="mode-btn active">Ôn tập (Xem đáp án)</button>
+            <button id="modeQuizBtn" type="button" class="mode-btn">Luyện thi (Ngẫu nhiên)</button>
+          </div>
+
+          <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Đổi giao diện Sáng/Tối">
+            <span id="themeLabel">Giao diện Tối</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div id="searchWrap" class="search-wrap">
+          <span class="search-icon">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Tìm kiếm từ khóa câu hỏi hoặc nội dung đáp án..."
+          />
+          <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Xóa từ khóa">✕</button>
+        </div>
+
+        <div class="level-pills" id="levelPills">
+          <button type="button" class="level-btn active" data-level="all">Tất cả mức độ</button>
+          <button type="button" class="level-btn" data-level="1">Mức độ 1</button>
+          <button type="button" class="level-btn" data-level="2">Mức độ 2</button>
+        </div>
+      </div>
+
+      <div id="topicTabs" class="topic-tabs"></div>
+
+      <div id="quizStatsBar" class="quiz-bar hidden">
+        <div class="quiz-stats">
+          <span>Đã làm: <strong id="statAnswered">0/0</strong></span>
+          <span class="stat-correct">Đúng: <strong id="statCorrect">0</strong></span>
+          <span class="stat-wrong">Sai: <strong id="statWrong">0</strong></span>
+          <span class="stat-rate">Tỷ lệ đúng: <strong id="statRate">0%</strong></span>
+        </div>
+
+        <div class="quiz-actions">
+          <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+          <button id="retryWrongBtn" type="button" class="btn-wrong-retry" disabled>Ôn lại các câu làm sai (0)</button>
+          <button id="shuffleQuizBtn" type="button" class="btn-shuffle">Làm lại (Xáo trộn mới)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="meta-bar">
+        <p id="resultCountText" style="margin:0;">Đang tải dữ liệu...</p>
+        <span id="wrongModeBanner" class="hidden" style="color:var(--warn-text);font-weight:600;">Đang làm lại các câu trả lời sai</span>
+      </div>
+
+      <div id="questionsContainer" class="questions-list"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div style="font-size:16px;font-weight:600;">Không tìm thấy câu hỏi phù hợp</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Thử thay đổi từ khóa hoặc chọn lại bài học / mức độ khác.</div>
+        <button id="resetFilterBtn" type="button" class="empty-btn">Đặt lại bộ lọc</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-credits">
+        <span class="footer-copyright">©Nguyễn Trường Huy • 26CN2</span>
+        <span class="footer-credit-gemini">respect Gemini</span>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="top-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">Lên đầu trang ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CƠ SỞ DỮ LIỆU CHÍNH XÁC 120 CÂU HỎI MÔN GIÁO DỤC CHÍNH TRỊ (5 BÀI HỌC)
+    // =========================================================================
+    const QUESTIONS = [
+      // ----------------- BÀI 1: KHÁI QUÁT VỀ CHỦ NGHĨA MÁC – LÊNIN (30 câu) -----------------
+      {
+        id: 'B1-1',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 1',
+        question: 'Mục đích học tập nghiên cứu những nguyên lý cơ bản của Chủ nghĩa Mác - Lênin ở nước ta hiện nay:',
+        options: {
+          A: 'Xây dựng thế giới quan, phương pháp luận khoa học và vận dụng sáng tạo những nguyên lý đó trong hoạt động nhận thức và thực tiễn.',
+          B: 'Giúp học sinh hiểu rõ nền tảng tư tưởng của Đảng Cộng sản Việt Nam.',
+          C: 'Xây dựng niềm tin, lý tưởng cho học sinh.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-2',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 2',
+        question: 'Những yêu cầu học tập nghiên cứu những nguyên lý cơ bản của Chủ nghĩa Mác - Lênin:',
+        options: {
+          A: 'Cần phải theo nguyên tắc thường xuyên gắn kết những quan điểm cơ bản của Chủ nghĩa Mác - Lênin với thực tiễn của đất nước và thời đại.',
+          B: 'Học tập nghiên cứu những nguyên lý cơ bản của Chủ nghĩa Mác - Lênin cần phải hiểu đúng tinh thần, thực chất của nó, tránh bệnh kinh nghiệm, giáo điều trong quá trình học tập, nghiên cứu và vận dụng các nguyên lý cơ bản đó trong thực tiễn.',
+          C: 'Học tập nghiên cứu mỗi nguyên lý cơ bản của Chủ nghĩa Mác - Lênin trong mối quan hệ với các nguyên lý khác, mỗi bộ phận cấu thành trong mối quan hệ với các bộ phận cấu thành khác để thấy sự thống nhất phong phú và nhất quán của chủ nghĩa Mác - Lênin đồng thời cũng cần nhận thức các nguyên lý đó trong tiến trình phát triển của lịch sử nhân loại.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-3',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 3',
+        question: 'Các bộ phận lý luận cấu thành Chủ nghĩa Mác - Lênin bao gồm:',
+        options: {
+          A: 'Triết học, Luật học, Chính trị học.',
+          B: 'Triết học, Kinh tế chính trị học, Chủ nghĩa Xã hội khoa học.',
+          C: 'Triết học, Chính trị học, Chủ nghĩa Xã hội khoa học.',
+          D: 'Kinh tế học, Chính trị học, Chủ nghĩa Xã hội khoa học.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B1-4',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 4',
+        question: 'Quan điểm Chủ nghĩa Duy vật về mặt thứ nhất vấn đề cơ bản của triết học:',
+        options: {
+          A: 'Vật chất có trước, ý thức có sau, vật chất quyết định ý thức.',
+          B: 'Ý thức có trước, sinh ra và quyết định vật chất.',
+          C: 'Không thể xác định vật chất và ý thức cái nào có trước cái nào, cái nào sinh ra cái nào và quyết định cái nào.',
+          D: 'Vật chất và ý thức cùng xuất hiện đồng thời và có sự tác động qua lại ngang nhau.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B1-5',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 5',
+        question: 'Quan điểm Chủ nghĩa Duy vật về mặt thứ hai vấn đề cơ bản của triết học:',
+        options: {
+          A: 'Cuộc sống con người sẽ đi về đâu?',
+          B: 'Con người có khả năng nhận thức được thế giới không?',
+          C: 'Con người hoàn toàn có khả năng nhận thức được thế giới.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B1-6',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 6',
+        question: 'Hoạt động thực tiễn là hoạt động vật chất của con người nhằm cải tạo thế giới khách quan để phục vụ nhu cầu của con người, bao gồm những hình thức nào?',
+        options: {
+          A: 'Hoạt động sản xuất vật chất; hoạt động tinh thần.',
+          B: 'Hoạt động chính trị - xã hội; lao động và ngôn ngữ.',
+          C: 'Hoạt động sống; hoạt động văn hóa nghệ thuật và hoạt động chính trị.',
+          D: 'Hoạt động sản xuất vật chất; hoạt động chính trị - xã hội và hoạt động thực nghiệm khoa học.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-7',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 7',
+        question: 'Vai trò của thực tiễn đối với hoạt động nhận thức của con người là:',
+        options: {
+          A: 'Không có sự tác động qua lại lẫn nhau, tồn tại độc lập tách rời.',
+          B: 'Có ảnh hưởng không nhỏ trong hình thành nhận thức của con người.',
+          C: 'Là cơ sở, nguồn gốc của nhận thức, động lực, mục đích của nhận thức, tiêu chuẩn của chân lý.',
+          D: 'Quyết định đến hoạt động nhận thức, về nội dung và hình thức cũng như bản chất của nhận thức.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B1-8',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 8',
+        question: 'Phép biện chứng duy vật có những nguyên lý cơ bản là:',
+        options: {
+          A: 'Nguyên lý về mối liên hệ phổ biến và nguyên lý về sự phát triển.',
+          B: 'Nguyên lý về chung và riêng và nguyên lý về xu hướng phát triển.',
+          C: 'Nguyên lý về sự tồn tại và nguyên lý về sự phát triển.',
+          D: 'Nguyên lý về chủ quan và khách quan và nguyên lý phát triển sự vật, hiện tượng.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B1-9',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 9',
+        question: 'Trong những quy luật của phép biện chứng duy vật, quy luật nào vạch ra nguồn gốc động lực của sự phát triển?',
+        options: {
+          A: 'Quy luật lượng chất.',
+          B: 'Quy luật phủ định.',
+          C: 'Quy luật mâu thuẫn.',
+          D: 'Quy luật xã hội.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B1-10',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 10',
+        question: 'Lao động sản xuất có vai trò gì đối với con người?',
+        options: {
+          A: 'Tạo ra của cải vật chất để nuôi sống con người.',
+          B: 'Phát triển, hoàn thiện con người cả về thể lực và trí lực.',
+          C: 'Giúp con người tích luỹ kinh nghiệm, chế tạo ra công cụ sản xuất ngày càng tinh vi.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-11',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 11',
+        question: 'Phương thức sản xuất là sự thống nhất của:',
+        options: {
+          A: 'Tồn tại xã hội và ý thức xã hội.',
+          B: 'Cơ sở hạ tầng và kiến trúc thượng tầng.',
+          C: 'Lực lượng sản xuất và quan hệ sản xuất.',
+          D: 'Cơ cấu kinh tế và kết cấu giai cấp xã hội.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B1-12',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 12',
+        question: 'Theo lý luận của Chủ nghĩa Mác – Lênin, lực lượng sản xuất bao gồm:',
+        options: {
+          A: 'Tư liệu sinh hoạt và người lao động.',
+          B: 'Tư liệu sản xuất và người lao động.',
+          C: 'Tư liệu sản xuất và tư liệu tiêu dùng của con người.',
+          D: 'Con người và các quan hệ sản xuất.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B1-13',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 13',
+        question: 'Trong thời đại ngày nay, lực lượng sản xuất bao gồm các yếu tố nào?',
+        options: {
+          A: 'Người lao động.',
+          B: 'Tư liệu sản xuất.',
+          C: 'Khoa học công nghệ.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-14',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 14',
+        question: 'Quan hệ sản xuất biểu hiện:',
+        options: {
+          A: 'Quan hệ giữa người với tự nhiên.',
+          B: 'Quan hệ kinh tế giữa người với người trong quá trình sản xuất.',
+          C: 'Quan hệ giữa người với người trong xã hội.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B1-15',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 15',
+        question: 'Lực lượng sản xuất và quan hệ sản xuất có quan hệ với nhau thế nào?',
+        options: {
+          A: 'Lực lượng sản xuất và quan hệ sản xuất là hai thành tố cơ bản cấu thành nên phương thức sản xuất, chúng tồn tại trong mối quan hệ thống nhất, ràng buộc lẫn nhau trong quá trình sản xuất xã hội.',
+          B: 'Trong mỗi phương thức sản xuất thì lực lượng sản xuất đóng vai trò quyết định.',
+          C: 'Quan hệ sản xuất luôn có khả năng tác động ngược trở lại, đối với việc bảo tồn, khai thác, sử dụng và phát triển lực lượng sản xuất.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-16',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 16',
+        question: 'Cơ sở hạ tầng là:',
+        options: {
+          A: 'Là toàn bộ những quan hệ sản xuất hợp thành cơ cấu bao gồm quan hệ sản xuất thống trị, quan hệ sản xuất còn lại của hình thái kinh tế-xã hội trước đó và quan hệ sản xuất của hình thái kinh tế-xã hội tương lai.',
+          B: 'Toàn bộ những lực lượng sản xuất hợp thành cơ cấu bao gồm lực lượng sản xuất thống trị, lực lượng sản xuất còn lại của hình thái kinh tế - xã hội trước đó và lực lượng sản xuất của hình thái kinh tế - xã hội tương lai.',
+          C: 'Toàn bộ những tư liệu sản xuất hợp thành cơ cấu bao gồm tư liệu sản xuất thống trị, tư liệu sản xuất còn lại của hình thái kinh tế - xã hội trước đó và tư liệu sản xuất của hình thái kinh tế - xã hội tương lai.',
+          D: 'Toàn bộ những tư liệu tiêu dùng hợp thành cơ cấu bao gồm tư liệu tiêu dùng thống trị, tư liệu tiêu dùng còn lại của hình thái kinh tế - xã hội trước đó và tư liệu tiêu dùng của hình thái kinh tế - xã hội tương lai.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B1-17',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 17',
+        question: 'Hàng hoá là:',
+        options: {
+          A: 'Sản phẩm của lao động để thoả mãn nhu cầu của con người.',
+          B: 'Sản phẩm của lao động có thể thoả mãn nhu cầu nào đó của con người thông qua trao đổi, mua bán.',
+          C: 'Sản phẩm ở trên thị trường.',
+          D: 'Sản phẩm được sản xuất ra để đem bán.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B1-18',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 18',
+        question: 'Quy luật giá trị có tác dụng:',
+        options: {
+          A: 'Điều tiết sản xuất và lưu thông hàng hoá.',
+          B: 'Cải tiến kỹ thuật, tăng năng suất lao động và phân hoá những người sản xuất.',
+          C: 'Điều tiết sản xuất, phân hoá giàu nghèo.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-19',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 19',
+        question: 'Giá trị thặng dư là gì?',
+        options: {
+          A: 'Là phần giá trị thừa ra trong quá trình lao động sản xuất.',
+          B: 'Là phần giá trị dôi ra so với giá trị sức lao động.',
+          C: 'Là số tiền mà người lao động kiếm được khi hoạt động sản xuất.',
+          D: 'Là lãi suất mà nhà tư bản có được khi buôn gian bán lận.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B1-20',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 1,
+        qNum: 'Câu 20',
+        question: 'Theo quan điểm của Chủ nghĩa Mác - Lênin, Cách mạng xã hội là:',
+        options: {
+          A: 'Sự biến đổi có tính chất bước ngoặt và căn bản về chất trong toàn bộ các lĩnh vực của đời sống xã hội.',
+          B: 'Việc lật đổ một chế độ chính trị đã lỗi thời, thiết lập một chế độ chính trị tiến bộ hơn.',
+          C: 'Sự thay đổi về hình thái kinh tế.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-21',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 2,
+        qNum: 'Câu 21',
+        question: 'Quy luật giá trị là:',
+        options: {
+          A: 'Quy luật riêng của Chủ nghĩa Tư bản.',
+          B: 'Quy luật cơ bản của sản xuất và trao đổi hàng hoá.',
+          C: 'Quy luật kinh tế chung của mọi xã hội.',
+          D: 'Quy luật kinh tế của thời kỳ quá độ lên Chủ nghĩa Xã hội.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B1-22',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 2,
+        qNum: 'Câu 22',
+        question: 'Quan hệ nào giữ vai trò quyết định trong quan hệ sản xuất?',
+        options: {
+          A: 'Quan hệ sở hữu về tư liệu sản xuất.',
+          B: 'Quan hệ tổ chức và quản lý sản xuất.',
+          C: 'Quan hệ phân phối sản phẩm lao động.',
+          D: 'Không quan hệ nào quyết định.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B1-23',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 2,
+        qNum: 'Câu 23',
+        question: 'Quan hệ sản xuất được hình thành do:',
+        options: {
+          A: 'Do ý muốn chủ quan của con người.',
+          B: 'Do giai cấp thống trị quy định thành pháp luật.',
+          C: 'Do tính chất và trình độ phát triển của lực lượng sản xuất.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B1-24',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 2,
+        qNum: 'Câu 24',
+        question: 'Sản xuất hàng hoá xuất hiện dựa trên:',
+        options: {
+          A: 'Phân công lao động cá biệt và chế độ tư hữu về tư liệu sản xuất.',
+          B: 'Phân công lao động chung và chế độ sở hữu khác nhau về tư liệu sản xuất.',
+          C: 'Phân công lao động và sự tách biệt về kinh tế giữa những người sản xuất.',
+          D: 'Phân công lao động xã hội và chế độ tư hữu hoặc những hình thức sở hữu khác nhau về tư liệu sản xuất.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-25',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 2,
+        qNum: 'Câu 25',
+        question: 'Giá trị của hàng hoá được quyết định bởi:',
+        options: {
+          A: 'Sự khan hiếm của hàng hoá.',
+          B: 'Sự hao phí sức lao động của con người.',
+          C: 'Lao động trừu tượng của người sản xuất kết tinh trong hàng hoá.',
+          D: 'Công dụng của hàng hoá.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B1-26',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 2,
+        qNum: 'Câu 26',
+        question: 'Theo lý luận của Chủ nghĩa Mác – Lênin, sức lao động là gì?',
+        options: {
+          A: 'Là khả năng lao động của con người.',
+          B: 'Là quá trình tái sản xuất sức lao động.',
+          C: 'Là toàn bộ những năng lực (thể lực và trí lực) tồn tại trong một con người và được người đó sử dụng vào sản xuất hàng hoá.',
+          D: 'Là hoạt động lao động vật chất và tinh thần của con người.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B1-27',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 2,
+        qNum: 'Câu 27',
+        question: 'Điều kiện để sức lao động trở thành hàng hóa sức lao động:',
+        options: {
+          A: 'Con người được tự do đem bán sức lao động của mình như một hàng hóa.',
+          B: 'Họ không có tư liệu sản xuất muốn sống phải bán sức lao động cho nhà tư bản.',
+          C: 'Do nhu cầu sử dụng sức lao động của nhà tư bản vào sản xuất.',
+          D: 'Con người được tự do về thân thể và không có tư liệu sản xuất.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-28',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 2,
+        qNum: 'Câu 28',
+        question: 'Trong các bộ phận của kiến trúc thượng tầng, Nhà nước có vai trò quan trọng và có hiệu lực mạnh nhất vì:',
+        options: {
+          A: 'Nhà nước là tổ chức mà thông qua đó, Đảng của giai cấp công nhân thực hiện vai trò lãnh đạo của mình đối với toàn xã hội.',
+          B: 'Nhà nước là một tổ chức chính trị thuộc kiến trúc thượng tầng dựa trên cơ sở kinh tế của Chủ nghĩa Xã hội.',
+          C: 'Nhà nước là một Nhà nước kiểu mới, thay thế Nhà nước tư sản nhờ kết quả của cuộc cách mạng xã hội chủ nghĩa.',
+          D: 'Nhà nước là công cụ quản lý hiệu quả của giai cấp thống trị đối với xã hội.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-29',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 2,
+        qNum: 'Câu 29',
+        question: 'Thực chất của đấu tranh giai cấp trong lịch sử xã hội loài người là:',
+        options: {
+          A: 'Đấu tranh vì lợi ích kinh tế không thể điều hòa được.',
+          B: 'Đấu tranh vì lợi ích chính trị giữa các tập đoàn người trong xã hội.',
+          C: 'Đấu tranh vì lợi ích văn hóa và tôn giáo các tập đoàn người trong xã hội.',
+          D: 'Đấu tranh giữa các tập đoàn người có lợi ích căn bản đối lập không thể điều hòa được.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B1-30',
+        topic: 1,
+        topicLabel: 'Bài 1: Chủ nghĩa Mác – Lênin',
+        level: 2,
+        qNum: 'Câu 30',
+        question: 'Đấu tranh giai cấp là động lực phát triển của xã hội có giai cấp đối kháng vì nó giải quyết được mâu thuẫn cơ bản nào?',
+        options: {
+          A: 'Nó giải quyết được sự xung đột giữa lực lượng sản xuất mới và quan hệ sản xuất lạc hậu, thực hiện bước quá độ từ chế độ xã hội lỗi thời sang chế độ xã hội mới cao hơn.',
+          B: 'Đấu tranh giai cấp phát triển thành cách mạng xã hội thì mọi mặt của đời sống xã hội phát triển với một nhịp độ chưa từng thấy “một ngày bằng hai mươi năm”.',
+          C: 'Đấu tranh giai cấp còn góp phần cải tạo giai cấp cách mạng, phát triển trên các lĩnh vực văn hóa, tư tưởng, nghệ thuật.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+
+      // ----------------- BÀI 2: KHÁI QUÁT VỀ TƯ TƯỞNG HỒ CHÍ MINH (20 câu) -----------------
+      {
+        id: 'B2-1',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 1',
+        question: 'Một trong những nguồn gốc của tư tưởng Hồ Chí Minh là tiếp thu:',
+        options: {
+          A: 'Lòng nhân ái, đức hy sinh của Hồi giáo.',
+          B: 'Các giá trị văn hoá tiến bộ của thời kỳ Phục hưng.',
+          C: 'Giá trị truyền thống dân tộc.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B2-2',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 2',
+        question: 'Một trong những nguồn gốc của tư tưởng Hồ Chí Minh là tiếp thu:',
+        options: {
+          A: 'Tinh hoa văn hóa nhân loại.',
+          B: 'Các giá trị văn hóa tiến bộ của thời kỳ Phục hưng.',
+          C: 'Toàn bộ tư tưởng của các nhà khai sáng.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B2-3',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 3',
+        question: 'Một trong những nguồn gốc của tư tưởng Hồ Chí Minh là tiếp thu:',
+        options: {
+          A: 'Tư tưởng của văn hoá phương Đông.',
+          B: 'Tư tưởng của văn hoá phương Tây.',
+          C: 'Chủ nghĩa Mác - Lênin.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B2-4',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 4',
+        question: 'Một trong những nguồn gốc của tư tưởng Hồ Chí Minh là dựa trên:',
+        options: {
+          A: 'Phẩm chất cá nhân của Hồ Chí Minh.',
+          B: 'Lòng nhân ái, đức hy sinh của Thiên Chúa Giáo.',
+          C: 'Lòng nhân ái, đức hy sinh của Hồi giáo.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B2-5',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 5',
+        question: 'Truyền thống quý báu nhất của dân tộc Việt Nam được Hồ Chí Minh kế thừa và phát triển là gì?',
+        options: {
+          A: 'Lòng nhân ái.',
+          B: 'Chủ nghĩa yêu nước.',
+          C: 'Tinh thần hiếu học.',
+          D: 'Cần cù lao động.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B2-6',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 6',
+        question: 'Tư tưởng Hồ Chí Minh được hình thành từ những nguồn gốc nào?',
+        options: {
+          A: 'Giá trị truyền thống của dân tộc Việt Nam.',
+          B: 'Tinh hoa văn hóa nhân loại (trong đó có chủ nghĩa Mác-Lênin).',
+          C: 'Những phẩm chất chủ quan của Hồ Chí Minh.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B2-7',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 7',
+        question: 'Một trong những giá trị của văn hoá phương Đông được Hồ Chí Minh tiếp thu để hình thành tư tưởng của mình là:',
+        options: {
+          A: 'Truyền thống đoàn kết của dân tộc Việt Nam.',
+          B: 'Những mặt tích cực của Nho giáo.',
+          C: 'Chủ nghĩa yêu nước Việt Nam.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B2-8',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 8',
+        question: 'Một trong những giá trị của văn hoá phương Tây được Hồ Chí Minh tiếp thu để hình thành tư tưởng của mình:',
+        options: {
+          A: 'Tư tưởng văn hoá dân chủ, cuộc cách mạng Pháp và cách mạng Mỹ.',
+          B: 'Chủ nghĩa Tam dân của Tôn Trung Sơn.',
+          C: 'Lý tưởng tự do, bình đẳng, bác ái và tư tưởng dân chủ của các nhà khai sáng Anh.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B2-9',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 9',
+        question: 'Trong quá trình hình thành và phát triển tư tưởng Hồ Chí Minh, thời kỳ nào là thời kỳ hình thành tư tưởng yêu nước, giải phóng dân tộc?',
+        options: {
+          A: '1911-1920.',
+          B: '1921-1930.',
+          C: '1930-1941.',
+          D: '1941-1969.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B2-10',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 10',
+        question: 'Trong quá trình hình thành và phát triển tư tưởng Hồ Chí Minh, thời kỳ nào là thời kỳ vượt qua thử thách, kiên trì giữ vững lập trường cách mạng?',
+        options: {
+          A: '1911-1920.',
+          B: '1921-1930.',
+          C: '1930-1941.',
+          D: '1941-1969.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B2-11',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 11',
+        question: 'Trong quá trình hình thành và phát triển tư tưởng Hồ Chí Minh, thời kỳ nào là Tư tưởng Hồ Chí Minh tiếp tục phát triển, hoàn thiện?',
+        options: {
+          A: '1911-1920.',
+          B: '1921-1930.',
+          C: '1930-1941.',
+          D: '1941-1969.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B2-12',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 12',
+        question: 'Theo Hồ Chí Minh, cách mạng giải phóng dân tộc muốn giành được thắng lợi cần phải:',
+        options: {
+          A: 'Đi theo con đường cách mạng vô sản.',
+          B: 'Có Đảng Cộng sản lãnh đạo.',
+          C: 'Tiến hành bằng bạo lực cách mạng.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B2-13',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 13',
+        question: 'Nội dung giáo dục theo tư tưởng Hồ Chí Minh là gì?',
+        options: {
+          A: 'Văn hoá.',
+          B: 'Chính trị.',
+          C: 'Khoa học - kĩ thuật, chuyên môn nghiệp vụ.',
+          D: 'Toàn diện.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B2-14',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 14',
+        question: 'Trong tư tưởng Hồ Chí Minh, nhiệm vụ hàng đầu, trước hết của cách mạng Việt Nam là:',
+        options: {
+          A: 'Giải phóng dân tộc.',
+          B: 'Giải phóng giai cấp.',
+          C: 'Giải phóng con người.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B2-15',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 1,
+        qNum: 'Câu 15',
+        question: 'Các lực lượng thực hiện nhiệm vụ giải phóng dân tộc, giải phóng giai cấp, giải phóng con người theo tư tưởng Hồ Chí Minh là:',
+        options: {
+          A: 'Đảng Cộng sản.',
+          B: 'Khối đại đoàn kết dân tộc, đoàn kết toàn dân mà nòng cốt là liên minh Công - Nông, Trí thức.',
+          C: 'Các lực lượng cách mạng thế giới.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B2-16',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 2,
+        qNum: 'Câu 16',
+        question: 'Khái niệm tư tưởng Hồ Chí Minh được Đại hội lần thứ XI của Đảng (2011) viết:',
+        options: {
+          A: 'Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng sáng tạo chủ nghĩa Mác – Lênin vào điều kiện thực tế của nước ta.',
+          B: 'Tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo Chủ nghĩa Mác - Lênin vào điều kiện cụ thể của nước ta.',
+          C: 'Tư tưởng Hồ Chí Minh là kết quả của sự phát triển sáng tạo Chủ nghĩa Mác - Lênin vào điều kiện thực tế của nước ta.',
+          D: 'Tư tưởng Hồ Chí Minh là Chủ nghĩa Mác - Lênin ở Việt Nam.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B2-17',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 2,
+        qNum: 'Câu 17',
+        question: 'Hồ Chí Minh khẳng định “Độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của tất cả các dân tộc” vào thời gian nào?',
+        options: {
+          A: 'Trong cách mạng tháng 8-1945.',
+          B: 'Trong kháng chiến chống Pháp.',
+          C: 'Trong kháng chiến chống Mỹ.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B2-18',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 2,
+        qNum: 'Câu 18',
+        question: 'Lực lượng trong cách mạng giải phóng dân tộc bao gồm:',
+        options: {
+          A: 'Công nhân, nông dân.',
+          B: 'Công nhân, nông dân, trí thức.',
+          C: 'Công nhân, nông dân, tiểu tư sản, tư sản dân tộc.',
+          D: 'Toàn dân tộc.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B2-19',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 2,
+        qNum: 'Câu 19',
+        question: 'Theo tư tưởng Hồ Chí Minh, động lực chủ yếu của sự phát triển nước ta:',
+        options: {
+          A: 'Phát huy sức mạnh đại đoàn kết dân tộc.',
+          B: 'Đẩy mạnh quá trình hội nhập quốc tế.',
+          C: 'Ra sức tranh thủ nguồn vốn đầu tư của nước ngoài.',
+          D: 'Nâng cao năng lực cạnh tranh của nền kinh tế.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B2-20',
+        topic: 2,
+        topicLabel: 'Bài 2: Tư tưởng Hồ Chí Minh',
+        level: 2,
+        qNum: 'Câu 20',
+        question: 'Cơ sở hình thành tư tưởng Hồ Chí Minh về đại đoàn kết dân tộc:',
+        options: {
+          A: 'Truyền thống yêu nước, đoàn kết, nhân nghĩa, tương thân, tương ái của dân tộc ta.',
+          B: 'Tổng kết những kinh nghiệm của phong trào cách mạng Việt Nam và phong trào cách mạng thế giới cuối thế kỉ XIX - đầu thế kỉ XX.',
+          C: 'Quan điểm của Chủ nghĩa Mác - Lênin.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'A'
+      },
+
+      // ----------------- BÀI 3: NHỮNG THÀNH TỰU CỦA CÁCH MẠNG VIỆT NAM DƯỚI SỰ LÃNH ĐẠO CỦA ĐẢNG (25 câu) -----------------
+      {
+        id: 'B3-1',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 1',
+        question: 'Những giai cấp bị trị ở Việt Nam dưới chế độ thuộc địa của thực dân Pháp là:',
+        options: {
+          A: 'Công nhân và nông dân.',
+          B: 'Công nhân, nông dân, tiểu tư sản.',
+          C: 'Công nhân, nông dân, tiểu tư sản, tư sản dân tộc.',
+          D: 'Công nhân, nông dân, tiểu tư sản, tư sản dân tộc, địa chủ vừa và nhỏ.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-2',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 2',
+        question: 'Mâu thuẫn cơ bản và chủ yếu ở Việt Nam đầu thế kỷ XX là mâu thuẫn nào?',
+        options: {
+          A: 'Mâu thuẫn giữa giai cấp nông dân với giai cấp địa chủ phong kiến.',
+          B: 'Mâu thuẫn giữa giai cấp công nhân với giai cấp tư sản.',
+          C: 'Mâu thuẫn giữa công nhân và nông dân với đế quốc và phong kiến.',
+          D: 'Mâu thuẫn giữa dân tộc Việt Nam với đế quốc xâm lược và tay sai của chúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-3',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 3',
+        question: 'Dưới sự thống trị của thực dân Pháp, xã hội Việt Nam có sự thay đổi như thế nào?',
+        options: {
+          A: 'Từ xã hội phong kiến trở thành xã hội thuộc địa, nửa phong kiến.',
+          B: 'Từ xã hội phong kiến trở thành xã hội thuộc địa.',
+          C: 'Từ xã hội phong kiến trở thành xã hội nửa phong kiến.',
+          D: 'Từ xã hội phong kiến trở thành xã hội thuộc địa, phong kiến.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-4',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 4',
+        question: 'Khi nào phong trào công nhân Việt Nam hoàn toàn trở thành một phong trào tự giác?',
+        options: {
+          A: 'Năm 1920 (tổ chức công hội ở Sài Gòn được thành lập).',
+          B: 'Năm 1925 (cuộc bãi công Ba Son).',
+          C: 'Năm 1929 (sự ra đời ba tổ chức cộng sản).',
+          D: 'Năm 1930 (Đảng Cộng sản Việt Nam ra đời).'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-5',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 5',
+        question: 'Tổ chức cộng sản nào ra đời đầu tiên ở Việt Nam?',
+        options: {
+          A: 'Hội Việt Nam cách mạng thanh niên.',
+          B: 'Đông Dương cộng sản Đảng.',
+          C: 'An Nam cộng sản Đảng.',
+          D: 'Đông Dương cộng sản liên đoàn.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-6',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 6',
+        question: 'Hội nghị thành lập Đảng Cộng sản Việt Nam (1930) được tổ chức tại đâu?',
+        options: {
+          A: 'Sài Gòn.',
+          B: 'Hương Cảng (Trung Quốc).',
+          C: 'Moskva (Nga).',
+          D: 'Băng Cốc (Thái Lan).'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-7',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 7',
+        question: 'Nội dung nào dưới đây gắn liền với Hội nghị thành lập Đảng (3 - 2 – 1930):',
+        options: {
+          A: 'Thông qua Luận cương Chính trị của Đảng.',
+          B: 'Thông qua Chánh cương, Sách lược vắn tắt, Điều lệ tóm tắt của Đảng và chỉ định Ban Chấp hành Trung ương lâm thời.',
+          C: 'Bầu Ban Chấp hành Trung ương lâm thời.',
+          D: 'Quyết định lấy tên Đảng là Đảng Cộng sản Đông Dương.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-8',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 8',
+        question: 'Đảng Cộng sản Việt Nam ra đời là sự kết hợp của các nhân tố nào?',
+        options: {
+          A: 'Chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào nông dân.',
+          B: 'Chủ nghĩa Mác - Lênin với phong trào quốc tế và phong trào yêu nước của Nhân dân Việt Nam.',
+          C: 'Chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu nước của Nhân dân Việt Nam.',
+          D: 'Chủ nghĩa Mác - Lênin với tư tưởng Hồ Chí Minh và phong trào yêu nước của nhân dân Việt Nam.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-9',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 9',
+        question: 'Vai trò của Nguyễn Ái Quốc trong Hội nghị hợp nhất ba tổ chức cộng sản (3/2/1930) được thể hiện như thế nào?',
+        options: {
+          A: 'Thống nhất các tổ chức cộng sản để thành lập một Đảng duy nhất lấy tên là Đảng Cộng sản Việt Nam.',
+          B: 'Soạn thảo Cương lĩnh chính trị đầu tiên để Hội nghị thông qua.',
+          C: 'Truyền bá Chủ nghĩa Mác - Lênin vào Việt Nam.',
+          D: 'Câu A và B đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-10',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 10',
+        question: 'Thời kỳ từ tháng 9-1945 đến 12 năm 1946, chính quyền cách mạng được thiết lập trên cả nước nhưng ở tình thế phải chống “giặc đói”, “giặc dốt” và nguy hiểm nhất là giặc ngoại xâm. Vận mệnh đất nước ví như:',
+        options: {
+          A: 'Nước sôi lửa nóng.',
+          B: 'Nước sôi lửa bỏng.',
+          C: 'Ngàn cân treo sợi tóc.',
+          D: 'Trứng nước.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-11',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 11',
+        question: 'Thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945-1954) là tổng hợp của nhiều nguyên nhân, nhân tố quyết định hàng đầu quyết định thắng lợi là:',
+        options: {
+          A: 'Sự lãnh đạo đúng đắn của Đảng.',
+          B: 'Sự đoàn kết, thống nhất của toàn Đảng, toàn quân và toàn dân.',
+          C: 'Có lực lượng quân đội hùng mạnh.',
+          D: 'Có sự ủng hộ của nhân dân yêu chuộng hòa bình trên toàn thế giới.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-12',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 12',
+        question: 'Thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước là kết quả tổng hợp của những nhân tố nào?',
+        options: {
+          A: 'Sự lãnh đạo đúng đắn của Đảng Cộng sản Việt Nam.',
+          B: 'Cách mạng dân tộc dân chủ Nhân dân ở miền Nam giữ vai trò quyết định trực tiếp đối với sự nghiệp giải phóng miền Nam khỏi ách thống trị của đế quốc Mỹ và tay sai.',
+          C: 'Sự ủng hộ hết lòng và sự giúp đỡ to lớn của các nước xã hội chủ nghĩa.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-13',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 13',
+        question: 'Đại hội nào, Đảng chủ trương đồng thời xây dựng chủ nghĩa xã hội ở miền Bắc, đấu tranh hoà bình thống nhất nước nhà?',
+        options: {
+          A: 'Đại hội II.',
+          B: 'Đại hội III.',
+          C: 'Đại hội IV.',
+          D: 'Đại hội V.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-14',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 14',
+        question: 'Chủ trương xây dựng và tổ chức thực hiện ba chương trình kinh tế lớn về lương thực, thực phẩm; hàng tiêu dùng và hàng xuất khẩu được Đảng đề ra tại Đại hội nào?',
+        options: {
+          A: 'Đại hội lần thứ IV.',
+          B: 'Đại hội lần thứ V.',
+          C: 'Đại hội lần thứ VI.',
+          D: 'Đại hội lần thứ VII.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-15',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 15',
+        question: 'Tại Đại hội Đại biểu toàn quốc lần thứ mấy của Đảng, lần đầu tiên Đảng giương cao ngọn cờ tư tưởng Hồ Chí Minh và khẳng định: Đảng Cộng sản Việt Nam lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh là nền tảng tư tưởng và kim chỉ nam cho hành động?',
+        options: {
+          A: 'Đại hội VI.',
+          B: 'Đại hội VII.',
+          C: 'Đại hội VIII.',
+          D: 'Đại hội IX.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-16',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 16',
+        question: 'Đại hội nào khẳng định sau 10 năm đổi mới, đất nước ta cơ bản đã ra khỏi khủng hoảng kinh tế - xã hội:',
+        options: {
+          A: 'Đại hội đại biểu toàn quốc lần thứ VI (12-1986).',
+          B: 'Đại hội đại biểu lần thứ VII (6-1991).',
+          C: 'Đại hội đại biểu lần thứ VIII (6-1996).',
+          D: 'Đại hội đại biểu lần thứ IX (4-2001).'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-17',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 17',
+        question: 'Đại hội đại biểu lần thứ mấy của Đảng có chủ đề với 4 nội dung trọng tâm là: Nâng cao năng lực lãnh đạo và sức chiến đấu của Đảng, phát huy sức mạnh toàn dân tộc, đẩy mạnh toàn diện công cuộc đổi mới, sớm đưa nước ta ra khỏi tình trạng kém phát triển?',
+        options: {
+          A: 'Đại hội VII.',
+          B: 'Đại hội IX.',
+          C: 'Đại hội X.',
+          D: 'Đại hội XI.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B3-18',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 18',
+        question: '"Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội (bổ sung, phát triển năm 2011)" được thông qua Đại hội lần thứ mấy? Kế thừa trực tiếp từ Cương lĩnh năm nào?',
+        options: {
+          A: 'Thông qua tại Đại hội VII. Kế thừa từ Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội, năm 1986.',
+          B: 'Thông qua tại Đại hội VIII. Kế thừa từ Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội, năm 1986.',
+          C: 'Thông qua tại Đại hội IX. Kế thừa từ Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội, năm 1991.',
+          D: 'Thông qua tại Đại hội Đại biểu toàn quốc lần thứ XI. Kế thừa từ Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội, năm 1991.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-19',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 1,
+        qNum: 'Câu 19',
+        question: 'Đại hội nào khẳng định ba đột phá chiến lược: Hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa. Phát triển nhanh nguồn nhân lực, nhất là nguồn nhân lực chất lượng cao, tập trung vào việc đổi mới căn bản và toàn diện nền giáo dục quốc dân gắn kết chặt chẽ phát triển nguồn nhân lực với phát triển và ứng dụng khoa học, công nghệ. Xây dựng hệ thống kết cấu hạ tầng đồng bộ, với một số công trình hiện đại, tập trung vào hệ thống giao thông và hạ tầng đô thị lớn:',
+        options: {
+          A: 'Đại hội đại biểu lần thứ X của Đảng (4-2006).',
+          B: 'Đại hội đại biểu lần thứ XI (1-2011).',
+          C: 'Đại hội đại biểu lần thứ XII của Đảng (1-2016).',
+          D: 'Đại hội đại biểu lần thứ XIII của Đảng (1-2021).'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-20',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 2,
+        qNum: 'Câu 20',
+        question: 'Nguyên nhân cơ bản nào dẫn đến sự thất bại của các phong trào yêu nước theo khuynh hướng phong kiến, tiểu tư sản và trí thức ở Việt Nam chống lại thực dân Pháp?',
+        options: {
+          A: 'Do đường lối cứu nước chưa đúng, chưa phản ánh đúng nhu cầu phát triển của xã hội Việt Nam.',
+          B: 'Bị đàn áp tàn bạo.',
+          C: 'Thiếu phương pháp cách mạng.',
+          D: 'Thiếu lực lượng cách mạng.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-21',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 2,
+        qNum: 'Câu 21',
+        question: 'Đầu năm 1930, Nguyễn Ái Quốc triệu tập hội nghị hợp nhất các tổ chức cộng sản là do:',
+        options: {
+          A: 'Phong trào công nhân đã phát triển đến trình độ hoàn toàn tự giác.',
+          B: 'Phong trào cách mạng Việt Nam đứng trước nguy cơ bị chia rẽ lớn.',
+          C: 'Tổng bộ Hội cách mạng Thanh niên nêu ra yêu cầu hợp nhất.',
+          D: 'Các tổ chức cộng sản trong nước đề nghị hợp nhất thành một đảng.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-22',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 2,
+        qNum: 'Câu 22',
+        question: 'Đại hội Đại biểu Toàn quốc lần thứ I của Đảng diễn ra vào thời gian nào? Ai được bầu làm Tổng Bí thư?',
+        options: {
+          A: 'Từ ngày 01 đến 03/02/1930. Đồng chí Nguyễn Ái Quốc được bầu làm Tổng Bí thư.',
+          B: 'Từ ngày 28 đến 31/3/1935. Đồng chí Lê Hồng Phong được bầu làm Tổng Bí thư.',
+          C: 'Từ ngày 21 đến 31/3/1935. Đồng chí Nguyễn Ái Quốc được bầu làm Tổng Bí thư.',
+          D: 'Từ ngày 03 đến 07/02/1930. Đồng chí Trần Phú được bầu làm Tổng Bí thư.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B3-23',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 2,
+        qNum: 'Câu 23',
+        question: 'Nhân tố hàng đầu quyết định thắng lợi của Cách mạng Tháng Tám năm 1945, đó là:',
+        options: {
+          A: 'Đường lối của Đảng phát triển từ Cương lĩnh chính trị đầu tiên (2-1930); Luận Cương chính trị (10-1930)..., đến Đại hội lần thứ nhất của Đảng (3-1935); Hội nghị Trung ương 8 (5-1941) do Nguyễn Ái Quốc chủ trì; Việc thành lập Việt Nam Tuyên truyền giải phóng quân (22-12-1944), tiền thân của Quân đội nhân dân Việt Nam...',
+          B: 'Đảng đã lãnh đạo quần chúng nhân dân tiến hành cao trào cách mạng 1930-1931, cao trào vận động dân chủ Đông Dương (1936-1939) và cao trào kháng Nhật cứu nước từ tháng 3 năm 1945, trực tiếp dẫn đến thắng lợi Cách mạng Tháng Tám 1945.',
+          C: 'Đảng có phương pháp cách mạng đúng đắn, dự báo đúng, bám sát tình hình, chỉ đạo kiên quyết, khôn khéo, biết tạo nên sức mạnh tổng hợp để áp đảo kẻ thù và quyết tâm lãnh đạo quần chúng khởi nghĩa giành chính quyền.',
+          D: 'Đảng có công tác tuyên truyền vận động quần chúng linh hoạt, bằng nhiều hình thức phong phú để vận động hàng chục triệu quần chúng cả nước quyết tâm đấu tranh giải phóng dân tộc.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B3-24',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 2,
+        qNum: 'Câu 24',
+        question: 'Đường lối toàn quốc kháng chiến chống thực dân Pháp được hoàn chỉnh và thể hiện tập trung trong văn kiện nào?',
+        options: {
+          A: 'Toàn dân kháng chiến (Trung ương Đảng – 12/12/1946).',
+          B: 'Lời kêu gọi toàn quốc kháng chiến (Hồ Chí Minh – 19/12/1946).',
+          C: 'Kháng chiến nhất định thắng lợi (Trường Chinh).',
+          D: 'Toàn dân kháng chiến (Trung ương Đảng – 12/12/1946); Lời kêu gọi toàn quốc kháng chiến (Hồ Chí Minh – 19/12/1946); Kháng chiến nhất định thắng lợi (Trường Chinh).'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B3-25',
+        topic: 3,
+        topicLabel: 'Bài 3: Thành tựu Cách mạng VN',
+        level: 2,
+        qNum: 'Câu 25',
+        question: 'Trong 10 năm (1975-1986), Đảng đã có ba bước đổi mới cục bộ kinh tế. Bước đột phá thứ ba về đổi mới kinh tế của Đảng với chủ trương điều chỉnh cơ cấu sản xuất và đầu tư, lấy nông nghiệp là mặt trận hàng đầu; phát triển nhiều thành phần kinh tế, đổi mới cơ chế quản lý kinh tế là của Hội nghị nào?',
+        options: {
+          A: 'Hội nghị Trung ương 6 (8-1979).',
+          B: 'Hội nghị Trung ương 8 khoá V (6-1985).',
+          C: 'Hội nghị Bộ Chính trị khoá V (8-1986).',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'C'
+      },
+
+      // ----------------- BÀI 4: PHÁT TRIỂN KINH TẾ, XÃ HỘI, VĂN HÓA, CON NGƯỜI Ở VIỆT NAM (35 câu) -----------------
+      {
+        id: 'B4-1',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 1',
+        question: 'Chiến lược phát triển kinh tế - xã hội giai đoạn 2011 - 2020 được Đại hội lần thứ mấy của Đảng thông qua:',
+        options: {
+          A: 'Đại hội Đảng toàn quốc lần thứ IX.',
+          B: 'Đại hội Đảng toàn quốc lần thứ X.',
+          C: 'Đại hội Đảng toàn quốc lần thứ XI.',
+          D: 'Đại hội Đảng toàn quốc lần thứ XII.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B4-2',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 2',
+        question: 'Một trong năm quan điểm phát triển được đề cập trong Chiến lược phát triển kinh tế - xã hội giai đoạn 2011 - 2020 là:',
+        options: {
+          A: 'Xây dựng nền kinh tế độc lập, tự chủ ngày càng cao trong điều kiện hội nhập quốc tế sâu rộng.',
+          B: 'Hoàn thiện thể chế kinh tế thị trường định hướng XHCN, trọng tâm là tạo lập môi trường cạnh tranh bình đẳng và cải cách hành chính.',
+          C: 'Xây dựng hệ thống kết cấu hạ tầng đồng bộ, với một số công trình hiện đại, tập trung vào hệ thống giao thông và hạ tầng đô thị lớn.',
+          D: 'Đổi mới mô hình tăng trưởng, cơ cấu lại nền kinh tế.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-3',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 3',
+        question: 'Định hướng phát triển trong Chiến lược phát triển kinh tế - xã hội giai đoạn 2011 - 2020 được xác định là:',
+        options: {
+          A: 'Đổi mới mô hình tăng trưởng, cơ cấu lại nền kinh tế.',
+          B: 'Đổi mới mô hình tăng trưởng; hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa; bảo đảm ổn định kinh tế vĩ mô; huy động và sử dụng có hiệu quả các nguồn lực.',
+          C: 'Phát triển mạnh công nghiệp và xây dựng theo hướng hiện đại, nâng cao chất lượng và sức cạnh tranh, tạo nền tảng cho một nước công nghiệp.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-4',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 4',
+        question: 'Đại hội nào đã xác định kinh tế thị trường định hướng xã hội chủ nghĩa là “một kiểu tổ chức kinh tế vừa tuân theo quy luật của kinh tế thị trường vừa dựa trên cơ sở và chịu sự dẫn dắt chi phối bởi các nguyên tắc và bản chất của Chủ nghĩa Xã hội”:',
+        options: {
+          A: 'Đại hội Đảng toàn quốc lần thứ VI.',
+          B: 'Đại hội Đảng toàn quốc lần thứ VII.',
+          C: 'Đại hội Đảng toàn quốc lần thứ VIII.',
+          D: 'Đại hội Đảng toàn quốc lần thứ IX.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-5',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 5',
+        question: 'Công cụ quản lý vĩ mô nền kinh tế thị trường định hướng xã hội chủ nghĩa:',
+        options: {
+          A: 'Kế hoạch và thị trường, hệ thống pháp luật, các công cụ tài chính - tiền tệ, công cụ điều tiết kinh tế đối ngoại.',
+          B: 'Kế hoạch và thị trường, kinh tế tư nhân, quản lý tiền tệ.',
+          C: 'Thuế, kinh tế tư nhân, kinh tế tập thể.',
+          D: 'Hệ thống các chính sách kinh tế và xã hội.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-6',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 6',
+        question: 'Để nền kinh tế vận động theo đúng định hướng xã hội chủ nghĩa thì:',
+        options: {
+          A: 'Kinh tế Nhà nước phải giữ vai trò chủ đạo.',
+          B: 'Hạn chế mở rộng quan hệ sản xuất tư bản chủ nghĩa.',
+          C: 'Chuyển kinh tế cá thể vào kinh tế tập thể.',
+          D: 'Nhà nước phải độc quyền trong những ngành kinh tế quan trọng.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-7',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 7',
+        question: 'Muốn phát triển nền kinh tế thị trường định hướng xã hội chủ nghĩa với nhiều hình thức sở hữu, nhiều thành phần kinh tế, nhiều hình thức tổ chức kinh doanh và phân phối cần có những định hướng nào?',
+        options: {
+          A: 'Các thành phần kinh tế hoạt động theo pháp luật đều là bộ phận hợp thành quan trọng của nền kinh tế, bình đẳng trước pháp luật, cùng phát triển lâu dài, hợp tác và cạnh tranh lành mạnh.',
+          B: 'Các yếu tố thị trường được tạo lập đồng bộ, các loại thị trường từng bước được xây dựng, phát triển, vừa tuân theo quy luật của kinh tế thị trường, vừa bảo đảm tính định hướng xã hội chủ nghĩa.',
+          C: 'Nhà nước quản lý nền kinh tế, định hướng, điều tiết, thúc đẩy sự phát triển kinh tế-xã hội bằng pháp luật, chiến lược, quy hoạch, kế hoạch, chính sách và lực lượng vật chất.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-8',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 8',
+        question: 'Nghị quyết Đại hội XII của Đảng đã xác định các ngành, lĩnh vực kinh tế mà phải ưu tiên trong việc cơ cấu lại là:',
+        options: {
+          A: 'Cơ cấu lại đầu tư với trọng tâm là đầu tư công.',
+          B: 'Cơ cấu lại thị trường tài chính với trọng tâm là hệ thống ngân hàng thương mại và các tổ chức tài chính, từng bước cơ cấu lại ngân sách nhà nước.',
+          C: 'Cơ cấu lại và giải quyết có kết quả vấn đề nợ xấu, bảo đảm an toàn nợ công.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-9',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 9',
+        question: 'Đại Hội X của Đảng chỉ rõ mục tiêu đẩy mạnh công nghiệp hóa, hiện đại hóa cần:',
+        options: {
+          A: 'Gắn với phát triển kinh tế tri thức, coi kinh tế tri thức là yếu tố quan trọng của nền kinh tế và của công nghiệp hóa, hiện đại hóa.',
+          B: 'Gắn với nền kinh tế thị trường định hướng tư bản chủ nghĩa.',
+          C: 'Gắn với nền kinh tế khép kín.',
+          D: 'Gắn với nền kinh tế thị trường, thực hiện chiến lược hàng xuất khẩu.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-10',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 10',
+        question: 'Quan điểm công nghiệp hóa, hiện đại hóa của Đảng ta là:',
+        options: {
+          A: 'Công nghiệp hoá gắn với hiện đại hoá và công nghiệp hoá hiện đại hoá gắn với phát triển kinh tế tri thức.',
+          B: 'Công nghiệp hoá hiện đại hoá gắn với phát triển kinh tế thị trường định hướng xã hội chủ nghĩa và hội nhập kinh tế quốc tế.',
+          C: 'Khoa học và công nghệ là nền tảng và động lực của công nghiệp hoá, hiện đại hoá.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-11',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 11',
+        question: 'Vấn đề phát triển nông nghiệp và kinh tế nông thôn gắn với xây dựng nông thôn mới, cần thực hiện các giải pháp nào?',
+        options: {
+          A: 'Xây dựng nền nông nghiệp theo hướng sản xuất hàng hóa lớn, ứng dụng công nghệ cao, nâng cao chất lượng sản phẩm, đảm bảo an toàn vệ sinh thực phẩm; nâng cao giá trị gia tăng, đẩy mạnh xuất khẩu.',
+          B: 'Đẩy nhanh cơ cấu lại ngành nông nghiệp, xây dựng nền nông nghiệp sinh thái phát triển toàn diện cả về nông, lâm, ngư nghiệp theo hướng hiện đại, bền vững.',
+          C: 'Phát huy vai trò chủ thể của hộ nông dân và kinh tế hộ doanh nghiệp trong nông nghiệp, đẩy mạnh sắp xếp, đổi mới, nâng cao hiệu quả hoạt động của các doanh nghiệp nông nghiệp Nhà nước; phát triển kinh tế hợp tác và các hình thức hợp tác, liên kết sản xuất, tiêu thụ nông sản theo chuỗi giá trị, kết nối với hệ thống tiêu thụ toàn cầu.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-12',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 12',
+        question: 'Phát triển kinh tế biển trong giai đoạn tới theo Nghị quyết Đại hội XII của Đảng là nhằm:',
+        options: {
+          A: 'Tăng cường tiềm lực kinh tế quốc gia và bảo vệ tổ quốc Việt Nam xã hội chủ nghĩa.',
+          B: 'Tăng cường tiềm lực kinh tế quốc gia và bảo vệ chủ quyền biển, đảo.',
+          C: 'Tăng cường tiềm lực kinh tế quốc gia và bảo vệ an ninh quốc gia.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-13',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 13',
+        question: 'Một trong những nhiệm vụ và giải pháp phát triển giáo dục và đào tạo trong những năm tới:',
+        options: {
+          A: 'Nâng cao dân trí, đào tạo nhân lực, bồi dưỡng nhân tài.',
+          B: 'Nâng cao chất lượng, hiệu quả nghiên cứu và ứng dụng khoa học, công nghệ, đặc biệt là khoa học giáo dục và khoa học quản lý.',
+          C: 'Nâng cao hiểu biết và mức hưởng thụ văn hóa.',
+          D: 'Nâng cao hiệu quả của hoạt động khoa học và công nghệ.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-14',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 14',
+        question: 'Nội dung nào thể hiện quan điểm giáo dục và đào tạo là quốc sách hàng đầu?',
+        options: {
+          A: 'Mở rộng quy mô giáo dục và đào tạo.',
+          B: 'Đầu tư cho giáo dục và đào tạo là đầu tư cho phát triển, được ưu tiên đi trước trong các chương trình phát triển kinh tế - xã hội.',
+          C: 'Thực hiện công bằng xã hội trong giáo dục và đào tạo.',
+          D: 'Xã hội hóa sự nghiệp giáo dục và đào tạo.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-15',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 15',
+        question: 'Quan điểm chỉ đạo và chủ trương xây dựng, phát triển văn hoá trong thời đại mới gồm:',
+        options: {
+          A: 'Văn hoá là động lực thúc đẩy sự phát triển của kỹ thuật.',
+          B: 'Văn hoá là nền tảng tinh thần của xã hội và là mục tiêu phát triển của con người.',
+          C: 'Văn hoá có vai trò đặc biệt trong việc bồi dưỡng, phát huy nhân tố con người và xây dựng xã hội mới.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-16',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 16',
+        question: 'Quan niệm về văn hoá Việt Nam có đặc trưng: tiên tiến, đậm đà bản sắc dân tộc lần đầu tiên được đưa ra trong văn bản nào?',
+        options: {
+          A: 'Cương lĩnh năm 1991.',
+          B: 'Văn kiện đại hội VII.',
+          C: 'Đại hội lần VI của Đảng.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-17',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 17',
+        question: 'Để xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc, chúng ta cần phải:',
+        options: {
+          A: 'Giữ nguyên các truyền thống của dân tộc.',
+          B: 'Kế thừa, phát huy những di sản và truyền thống văn hóa của dân tộc.',
+          C: 'Ngăn chặn sự xâm phạm văn hóa của các nước.',
+          D: 'Tiếp thu các nền văn hóa của nhân loại.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-18',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 18',
+        question: 'Chủ trương “chủ động và tích cực hội nhập quốc tế” của Đảng ta lần đầu tiên được đưa ra tại văn bản nào?',
+        options: {
+          A: 'Văn kiện Đại hội Đảng lần thứ VI.',
+          B: 'Văn kiện Đại hội Đảng lần thứ VII.',
+          C: 'Văn kiện Đại hội Đảng lần thứ XI.',
+          D: 'Nghị quyết 22 của Bộ Chính trị về hội nhập quốc tế.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B4-19',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 19',
+        question: 'Mục tiêu đối ngoại của việc mở rộng đối ngoại và hội nhập kinh tế quốc tế trong thời kì đổi mới là:',
+        options: {
+          A: 'Làm giảm nguồn lực đáp ứng yêu cầu phát triển của đất nước.',
+          B: 'Phát huy vai trò làm chủ tập thể của nhân dân lao động.',
+          C: 'Kết hợp nội lực với các nguồn lực bên ngoài tạo thành nguồn lực tổng hợp để đẩy mạnh công nghiệp hoá, hiện đại hoá; thực hiện dân giàu, nước mạnh, xã hội công bằng, dân chủ, văn minh.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B4-20',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 1,
+        qNum: 'Câu 20',
+        question: 'Hội nhập kinh tế quốc tế thời kỳ đổi mới đã tạo cơ hội?',
+        options: {
+          A: 'Để nước ta tiếp cận những thành tựu của cuộc cách mạng khoa học và công nghệ trên thế giới.',
+          B: 'Các doanh nghiệp Việt Nam đã tiếp nhận được nhiều kinh nghiệm quản lý sản xuất hiện đại thông qua các dự án liên doanh hợp tác với nước ngoài.',
+          C: 'Dây chuyền sản xuất tiên tiến được sử dụng đã tạo nên bước phát triển mới trong các ngành sản xuất.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-21',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 21',
+        question: 'Các khâu đột phá trong Chiến lược phát triển kinh tế - xã hội giai đoạn 2011 - 2020 mà Nghị quyết Đại hội XI của Đảng đã đề ra, đó là:',
+        options: {
+          A: 'Hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa; phát triển mạnh công nghiệp và xây dựng theo hướng hiện đại, nâng cao chất lượng và sức cạnh tranh của nền kinh tế, tạo nền tảng cho một nước công nghiệp; phát triển nông nghiệp toàn diện theo hướng hiện đại, hiệu quả, bền vững.',
+          B: 'Hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa; phát triển nông nghiệp toàn diện theo hướng hiện đại, hiệu quả, bền vững; phát triển hài hòa, bền vững các vùng, xây dựng đô thị và nông thôn mới.',
+          C: 'Hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa; phát triển nhanh nguồn nhân lực, nhất là nguồn nhân lực chất lượng cao, tập trung vào việc đổi mới toàn diện nền giáo dục quốc dân; xây dựng kết cấu hạ tầng đồng bộ với một số công trình hiện đại, tập trung vào hệ thống giao thông và hạ tầng đô thị.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B4-22',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 22',
+        question: 'Hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa trong quan điểm phát triển kinh tế - xã hội giai đoạn 2016 - 2020, theo Nghị quyết Đại hội XII của Đảng, được hiểu theo nghĩa là:',
+        options: {
+          A: 'Xây dựng nền kinh tế thị trường hiện đại, hội nhập quốc tế, có nhiều hình thức sở hữu, nhiều thành phần kinh tế, vận hành đầy đủ, đồng bộ, hiệu quả theo quy luật kinh tế thị trường, cạnh tranh bình đẳng, minh bạch.',
+          B: 'Hoàn thiện Nhà nước pháp quyền xã hội chủ nghĩa. Nâng cao hiệu lực, hiệu quả quản lý và định hướng phát triển của Nhà nước.',
+          C: 'Bảo đảm phát triển nhanh, bền vững trên cơ sở ổn định kinh tế vĩ mô và không ngừng nâng cao năng suất, chất lượng, hiệu quả và sức cạnh tranh.',
+          D: 'Phát huy cao nhất các nguồn lực trong nước, đồng thời chủ động hội nhập quốc tế, huy động và sử dụng có hiệu quả các nguồn lực bên ngoài để phát triển nhanh, bền vững.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-23',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 23',
+        question: 'Các bước tiến hành công nghiệp hóa, hiện đại hóa đất nước theo Nghị quyết Đại hội XII của Đảng là:',
+        options: {
+          A: 'Tạo tiền đề, điều kiện để công nghiệp hóa, hiện đại hóa; đẩy mạnh công nghiệp hóa, hiện đại hóa và nâng cao chất lượng công nghiệp hóa, hiện đại hóa.',
+          B: 'Tạo tiền đề, điều kiện để công nghiệp hóa, hiện đại hóa; đẩy mạnh công nghiệp hóa, hiện đại hóa và phấn đấu sớm đưa nước ta trở thành nước công nghiệp theo hướng hiện đại.',
+          C: 'Tạo tiền đề, điều kiện để công nghiệp hóa, hiện đại hóa; đẩy mạnh công nghiệp hóa, hiện đại hóa và chú trọng công nghiệp hóa, hiện đại hóa nông nghiệp, nông thôn.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-24',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 24',
+        question: 'Phương hướng, nhiệm vụ về phát triển đô thị được đề cập trong Nghị quyết Đại hội XII của Đảng nhằm:',
+        options: {
+          A: 'Đổi mới cơ chế, chính sách, kiểm soát chặt chẽ quá trình phát triển đô thị theo vùng.',
+          B: 'Đổi mới cơ chế, chính sách, kiểm soát chặt chẽ quá trình phát triển đô thị theo quy hoạch và kế hoạch.',
+          C: 'Đổi mới cơ chế, chính sách, kiểm soát chặt chẽ quá trình phát triển đô thị theo vùng và liên vùng.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-25',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 25',
+        question: 'Chủ trương phát triển khu vực dịch vụ trong thời gian tới theo Nghị quyết Đại hội XII của Đảng là:',
+        options: {
+          A: 'Tập trung phát triển một số ngành có lợi thế, có hàm lượng tri thức và công nghệ cao như: Du lịch, hàng hải, dịch vụ kỹ thuật dầu khí, sản xuất lúa nước chất lượng cao.',
+          B: 'Tập trung phát triển một số ngành có lợi thế, có hàm lượng tri thức và công nghệ cao như: Du lịch, hàng hải, dịch vụ kỹ thuật dầu khí, công nghiệp chế tạo máy.',
+          C: 'Tập trung phát triển một số ngành có lợi thế, có hàm lượng tri thức và công nghệ cao như: Du lịch, hàng hải, dịch vụ kỹ thuật dầu khí, hàng không, viễn thông, công nghệ thông tin.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B4-26',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 26',
+        question: 'Một trong những quan điểm để phát triển khoa học và công nghệ là:',
+        options: {
+          A: 'Đổi mới mạnh mẽ và đồng bộ về tổ chức, cơ chế quản lý, cơ chế hoạt động, công tác xây dựng chiến lược, kế hoạch phát triển khoa học công nghệ.',
+          B: 'Đổi mới cơ chế quản lý, cơ chế hoạt động, kế hoạch phát triển khoa học công nghệ.',
+          C: 'Đổi mới mạnh mẽ và đồng bộ về tổ chức, công tác xây dựng chiến lược, kế hoạch phát triển khoa học công nghệ.',
+          D: 'Đổi mới mạnh mẽ cơ chế quản lý, cơ chế hoạt động, công tác xây dựng chiến lược, kế hoạch phát triển khoa học công nghệ.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-27',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 27',
+        question: 'Để ưu tiên và tập trung mọi nguồn lực quốc gia cho phát triển khoa học và công nghệ, Nhà nước có trách nhiệm:',
+        options: {
+          A: 'Đầu tư phát triển hạ tầng, nâng cao đồng bộ tiềm lực khoa học xã hội và nhân văn, khoa học tự nhiên, kỹ thuật công nghệ.',
+          B: 'Nâng cao đồng bộ tiềm lực khoa học xã hội và nhân văn, khoa học tự nhiên, kỹ thuật công nghệ.',
+          C: 'Đầu tư, khuyến khích các thành phần kinh tế tham gia phát triển hạ tầng nâng cao đồng bộ tiềm lực khoa học xã hội và nhân văn, khoa học tự nhiên, kỹ thuật công nghệ.',
+          D: 'Khuyến khích các thành phần kinh tế tham gia phát triển hạ tầng, nâng cao đồng bộ tiềm lực khoa học xã hội và nhân văn, khoa học tự nhiên, kỹ thuật công nghệ.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B4-28',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 28',
+        question: 'Một trong những nhiệm vụ xây dựng và phát triển văn hóa, con người Việt Nam đáp ứng nhu cầu phát triển bền vững đất nước là:',
+        options: {
+          A: 'Xây dựng nền văn hóa đậm đà bản sắc dân tộc.',
+          B: 'Xây dựng con người Việt Nam phát triển toàn diện phải trở thành một mục tiêu của chiến lược phát triển.',
+          C: 'Khơi dậy tiềm năng, phát huy sức sáng tạo của con người.',
+          D: 'Xây dựng nền văn hóa đậm đà bản sắc dân tộc và khơi dậy tiềm năng, phát huy sức sáng tạo của con người.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-29',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 29',
+        question: 'Tại Đại hội XII (năm 2016), Đảng ta đã xác định các thành phần kinh tế nước ta gồm những thành phần kinh tế nào?',
+        options: {
+          A: 'Kinh tế quốc doanh; kinh tế tập thể; kinh tế cá thể; kinh tế tư bản tư nhân; kinh tế tư bản Nhà nước; kinh tế gia đình.',
+          B: 'Kinh tế Nhà nước; kinh tế hợp tác xã; kinh tế cá thể, tiểu chủ; kinh tế tư bản tư nhân; kinh tế tư bản Nhà nước.',
+          C: 'Kinh tế Nhà nước; kinh tế tập thể; kinh tế tư nhân; kinh tế tư bản Nhà nước; kinh tế có vốn đầu tư nước ngoài.',
+          D: 'Kinh tế Nhà nước; kinh tế tập thể; kinh tế tư nhân; kinh tế có vốn đầu tư nước ngoài.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-30',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 30',
+        question: 'Hiện đại hóa và mở rộng các ngành dịch vụ có giá trị gia tăng cao theo Nghị quyết Đại hội XII của Đảng là:',
+        options: {
+          A: 'Tài chính, ngân hàng, bảo hiểm, chứng khoán, Logistics và các dịch vụ hỗ trợ sản xuất kinh doanh khác.',
+          B: 'Tài chính, ngân hàng, bảo hiểm, chứng khoán, Logistics, chế tạo máy và các dịch vụ hỗ trợ sản xuất kinh doanh khác.',
+          C: 'Tài chính, ngân hàng, bảo hiểm, chứng khoán, Logistics, công nghiệp khai khoáng và các dịch vụ hỗ trợ sản xuất kinh doanh khác.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B4-31',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 31',
+        question: 'Mục tiêu đối ngoại của Đảng và Nhà nước ta được xác định tại Đại hội XII là?',
+        options: {
+          A: 'Vì lợi ích quốc gia, dân tộc.',
+          B: 'Bảo đảm lợi ích tối cao của quốc gia - dân tộc, trên cơ sở các nguyên tắc cơ bản của luật pháp quốc tế, bình đẳng và cùng có lợi.',
+          C: 'Đa dạng hóa, đa phương hóa trong quan hệ đối ngoại.',
+          D: 'Chủ động và tích cực hội nhập quốc tế.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-32',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 32',
+        question: 'Trong mục tiêu tổng quát của Nghị quyết Đại hội XII của Đảng, có nội dung nào sau đây đúng nhất?',
+        options: {
+          A: 'Đẩy mạnh công cuộc đổi mới; phát triển kinh tế nhanh, bền vững, phấn đấu sớm đưa nước ta trở thành nước công nghiệp theo hướng hiện đại.',
+          B: 'Đẩy mạnh toàn diện, đồng bộ công cuộc đổi mới; phát triển kinh tế nhanh, bền vững, phấn đấu sớm đưa nước ta cơ bản trở thành nước công nghiệp theo hướng hiện đại.',
+          C: 'Đẩy mạnh toàn diện, đồng bộ công cuộc đổi mới; phát triển kinh tế nhanh, bền vững, phấn đấu đến năm 2020 sớm đưa nước ta trở thành nước công nghiệp theo hướng hiện đại.',
+          D: 'Đẩy mạnh toàn diện, đồng bộ công cuộc đổi mới; phát triển kinh tế nhanh, bền vững, phấn đấu sớm đưa nước ta trở thành nước công nghiệp theo hướng hiện đại vào năm 2020.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B4-33',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 33',
+        question: 'Nhiệm vụ trọng tâm về văn hóa được xác định tại Nghị quyết Đại hội XII của Đảng là:',
+        options: {
+          A: 'Phát triển nền văn hoá Việt Nam tiên tiến, đậm đà bản sắc dân tộc, thống nhất trong đa dạng.',
+          B: 'Tập trung xây dựng con người về đạo đức, nhân cách, lối sống, trí tuệ và năng lực làm việc; xây dựng môi trường văn hóa lành mạnh.',
+          C: 'Chủ động hợp tác và giao lưu quốc tế về văn hoá, quảng bá văn hoá Việt Nam, tiếp nhận có chọn lọc tinh hoa văn hoá thế giới, hoàn thiện bản sắc văn hoá tốt đẹp của dân tộc.',
+          D: 'Phát huy nhân tố con người trong mọi lĩnh vực của đời sống xã hội; tập trung xây dựng con người về đạo đức, nhân cách, lối sống, trí tuệ và năng lực làm việc; xây dựng môi trường văn hóa lành mạnh.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B4-34',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 34',
+        question: 'Đâu là nhiệm vụ, giải pháp trong Nghị quyết 29-NQ/TW ngày 04/11/2013 Hội nghị Trung ương 8, khoá XI của Đảng về đổi mới căn bản, toàn diện giáo dục và đào tạo, đáp ứng yêu cầu CNH, HĐH trong điều kiện kinh tế thị trường định hướng XHCN và hội nhập quốc tế?',
+        options: {
+          A: 'Hệ thống giáo dục và đào tạo ngoài công lập góp phần đáng kể vào phát triển giáo dục và đào tạo chung của toàn xã hội.',
+          B: 'Cơ bản bảo đảm bình đẳng giới trong giáo dục và đào tạo.',
+          C: 'Tiếp tục đổi mới mạnh mẽ và đồng bộ các yếu tố cơ bản của giáo dục, đào tạo theo hướng coi trọng phát triển phẩm chất, năng lực của người học.',
+          D: 'Tiếp tục xây dựng nền giáo dục mở, hoàn thiện mạng lưới các cơ sở giáo dục đại học, cơ cấu ngành nghề và trình độ đào tạo.'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'B4-35',
+        topic: 4,
+        topicLabel: 'Bài 4: Phát triển KT-XH, Văn hóa',
+        level: 2,
+        qNum: 'Câu 35',
+        question: 'Theo Nghị quyết Đại hội XII của Đảng, trong phương hướng, nhiệm vụ về đổi mới mô hình tăng trưởng, cơ cấu lại nền kinh tế, Đảng ta xác định:',
+        options: {
+          A: 'Phát huy vai trò quyết định của nội lực, đồng thời thu hút, sử dụng có hiệu quả các nguồn lực bên ngoài.',
+          B: 'Phát huy vai trò quyết định của ngoại lực, đồng thời thu hút, sử dụng có hiệu quả các nguồn lực bên trong.',
+          C: 'Phát huy vai trò quyết định của cả nội lực và ngoại lực, đồng thời thu hút, sử dụng có hiệu quả các nguồn lực bên ngoài.',
+          D: 'Cả A, B và C đều sai.'
+        },
+        answer: 'A'
+      },
+
+      // ----------------- BÀI 5: TU DƯỠNG, RÈN LUYỆN ĐỂ TRỞ THÀNH NGƯỜI CÔNG DÂN TỐT, NGƯỜI LAO ĐỘNG TỐT (10 câu) -----------------
+      {
+        id: 'B5-1',
+        topic: 5,
+        topicLabel: 'Bài 5: Công dân tốt, lao động tốt',
+        level: 1,
+        qNum: 'Câu 1',
+        question: 'Quan niệm về người công dân tốt:',
+        options: {
+          A: 'Là người có quốc tịch Việt Nam.',
+          B: 'Là người thực hiện tốt quyền cơ bản của công dân.',
+          C: 'Là người thực hiện tốt nghĩa vụ chủ yếu của công dân.',
+          D: 'Là người thực hiện tốt quyền và nghĩa vụ cơ bản của công dân theo quy định.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B5-2',
+        topic: 5,
+        topicLabel: 'Bài 5: Công dân tốt, lao động tốt',
+        level: 1,
+        qNum: 'Câu 2',
+        question: 'Quan niệm về người lao động tốt:',
+        options: {
+          A: 'Là người công dân tốt đang ở độ tuổi lao động.',
+          B: 'Là người lao động có kỷ luật, kỹ thuật.',
+          C: 'Là người lao động có năng suất, chất lượng, hiệu quả cao.',
+          D: 'Là người lao động có kỷ luật, kỹ thuật, có năng suất, chất lượng, hiệu quả cao.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B5-3',
+        topic: 5,
+        topicLabel: 'Bài 5: Công dân tốt, lao động tốt',
+        level: 1,
+        qNum: 'Câu 3',
+        question: 'Mọi công dân đều được hưởng quyền và phải thực hiện nghĩa vụ theo quy định của pháp luật là biểu hiện công dân bình đẳng về:',
+        options: {
+          A: 'Quyền và nghĩa vụ.',
+          B: 'Quyền và trách nhiệm.',
+          C: 'Nghĩa vụ và trách nhiệm.',
+          D: 'Trách nhiệm và pháp lý.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B5-4',
+        topic: 5,
+        topicLabel: 'Bài 5: Công dân tốt, lao động tốt',
+        level: 1,
+        qNum: 'Câu 4',
+        question: 'Quyền và nghĩa vụ của công dân:',
+        options: {
+          A: 'Ít nhiều bị phân biệt bởi giàu nghèo, dân tộc, tôn giáo, địa vị xã hội...',
+          B: 'Không bị phân biệt bởi giàu nghèo, thành phần, địa vị xã hội, giới tính,...',
+          C: 'Bị phân biệt phụ thuộc vào trình độ nhận thức, địa vị, quan hệ và thu nhập.',
+          D: 'Phụ thuộc vào dân tộc, giới tính, tôn giáo, thành phần, địa vị xã hội, thu nhập.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 'B5-5',
+        topic: 5,
+        topicLabel: 'Bài 5: Công dân tốt, lao động tốt',
+        level: 1,
+        qNum: 'Câu 5',
+        question: 'Công dân từ bao nhiêu tuổi trở lên có quyền bầu cử đại biểu Quốc hội và Hội đồng Nhân dân?',
+        options: {
+          A: 'Từ đủ 18 tuổi.',
+          B: 'Từ đủ 19 tuổi.',
+          C: 'Từ đủ 20 tuổi.',
+          D: 'Từ đủ 21 tuổi.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B5-6',
+        topic: 5,
+        topicLabel: 'Bài 5: Công dân tốt, lao động tốt',
+        level: 1,
+        qNum: 'Câu 6',
+        question: 'Công dân tham gia góp ý kiến với Nhà nước về các vấn đề chính trị, kinh tế, xã hội của đất nước là thực hiện:',
+        options: {
+          A: 'Quyền tham gia quản lý Nhà nước.',
+          B: 'Quyền tham gia ban hành chính sách kinh tế - xã hội.',
+          C: 'Quyền xây dựng bộ máy Nhà nước.',
+          D: 'Quyền tự do ngôn luận.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B5-7',
+        topic: 5,
+        topicLabel: 'Bài 5: Công dân tốt, lao động tốt',
+        level: 2,
+        qNum: 'Câu 7',
+        question: 'Người học sinh trung cấp cần có những tiêu chí tu dưỡng rèn luyện gì để thực hiện tốt quyền và nghĩa vụ công dân?',
+        options: {
+          A: 'Thực hiện tốt quyền và nghĩa vụ cơ bản của công dân do Hiến pháp và pháp luật quy định.',
+          B: 'Trong học tập và rèn luyện cần nhận thức rõ quyền và nghĩa vụ cụ thể của người học sinh khi đến lớp, khi tự nghiên cứu, khi ở trường, ở ngoài xã hội.',
+          C: 'Vì sự phát triển của bản thân và gia đình, vì tập thể, vì xã hội phấn đấu trở thành người công dân có ích cho đất nước.',
+          D: 'Cả A, B và C đều đúng.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B5-8',
+        topic: 5,
+        topicLabel: 'Bài 5: Công dân tốt, lao động tốt',
+        level: 2,
+        qNum: 'Câu 8',
+        question: 'Nội dung nào sau đây không phù hợp khi đề cập đến các tiêu chí tu dưỡng rèn luyện về đạo đức, lối sống của Người học sinh trung cấp:',
+        options: {
+          A: 'Tu dưỡng ý thức và điều chỉnh hành vi của mình cho phù hợp với chuẩn mực đạo đức xã hội; sống có trách nhiệm với bản thân mình và mọi người.',
+          B: 'Có trách nhiệm trước tập thể và cộng đồng, biết ủng hộ, khuyến khích những biểu hiện của lối sống tiến bộ, biết phê phán những biểu hiện của lối sống lạc hậu, ích kỷ.',
+          C: 'Có lòng nhân ái, độ lượng, trân trọng các giá trị đạo đức công dân, xác định trách nhiệm, nghĩa vụ của bản thân, tư cách, tác phong đúng đắn của người công dân; giữ gìn bản sắc văn hoá dân tộc.',
+          D: 'Không nên phê phán những hành vi không phù hợp với các chuẩn mực đạo đức, lối sống người khác.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 'B5-9',
+        topic: 5,
+        topicLabel: 'Bài 5: Công dân tốt, lao động tốt',
+        level: 2,
+        qNum: 'Câu 9',
+        question: 'Sức mạnh của lòng yêu nước, nếu được nhân lên trong giai đoạn hiện nay, sẽ giúp thực lực quốc gia Việt Nam mạnh mẽ trên các lĩnh vực:',
+        options: {
+          A: 'Về chính trị, kinh tế, văn hóa và đối ngoại.',
+          B: 'Về sức mạnh quân sự.',
+          C: 'Về bảo tồn và phát huy bản sắc văn hóa dân tộc.',
+          D: 'Về nâng cao vị thế Việt Nam trên trường quốc tế.'
+        },
+        answer: 'A'
+      },
+      {
+        id: 'B5-10',
+        topic: 5,
+        topicLabel: 'Bài 5: Công dân tốt, lao động tốt',
+        level: 2,
+        qNum: 'Câu 10',
+        question: 'Biểu hiện của ý thức công dân là:',
+        options: {
+          A: 'Cần cù, chăm chỉ, kiên trì, sáng tạo, tự giác và giữ kỷ luật trong học tập và rèn luyện.',
+          B: 'Kiên trì, sáng tạo.',
+          C: 'Sáng tạo, tự giác và giữ kỷ luật.',
+          D: 'Chăm chỉ, kiên trì, sáng tạo, tự giác.'
+        },
+        answer: 'A'
+      }
+    ];
+
+    const TOPICS = [
+      { id: 'all', name: 'Tất cả các bài (120)' },
+      { id: 1, name: 'Bài 1: Mác – Lênin (30)' },
+      { id: 2, name: 'Bài 2: Tư tưởng HCM (20)' },
+      { id: 3, name: 'Bài 3: Thành tựu CM (25)' },
+      { id: 4, name: 'Bài 4: Phát triển KT-XH (35)' },
+      { id: 5, name: 'Bài 5: Công dân tốt (10)' }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & XÁO TRỘN NGẪU NHIÊN CÂU HỎI + ĐÁP ÁN
+    // =========================================================================
+    const state = {
+      mode: 'review', // 'review' | 'quiz'
+      selectedTopic: 'all',
+      selectedLevel: 'all', // 'all' | '1' | '2'
+      searchQuery: '',
+      userAnswers: {}, // { [questionId]: originalOptionKey }
+      darkMode: false,
+      quizQuestionOrder: [],
+      quizOptionOrders: {},
+      onlyWrongQuizIds: null // null | Set<string>
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function randomizeQuiz(targetIds = null) {
+      const ids = targetIds || QUESTIONS.map(q => q.id);
+      state.quizQuestionOrder = shuffleArray(ids);
+      const nextOptionOrders = {};
+      QUESTIONS.forEach(q => {
+        nextOptionOrders[q.id] = shuffleArray(LETTERS);
+      });
+      state.quizOptionOrders = nextOptionOrders;
+    }
+
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const labelEl = document.getElementById('themeLabel');
+      if (state.darkMode) {
+        htmlEl.classList.add('dark');
+        labelEl.textContent = 'Giao diện Sáng';
+      } else {
+        htmlEl.classList.remove('dark');
+        labelEl.textContent = 'Giao diện Tối';
+      }
+    }
+
+    function getFilteredQuestions() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const matched = QUESTIONS.filter(item => {
+        if (state.mode === 'quiz' && state.onlyWrongQuizIds) {
+          if (!state.onlyWrongQuizIds.has(item.id)) return false;
+        } else {
+          const topicMatch = state.selectedTopic === 'all' || item.topic === Number(state.selectedTopic);
+          if (!topicMatch) return false;
+
+          const levelMatch = state.selectedLevel === 'all' || item.level === Number(state.selectedLevel);
+          if (!levelMatch) return false;
+        }
+
+        if (!q || state.mode === 'quiz') return true;
+        const inQuestion = item.question.toLowerCase().includes(q) || item.qNum.toLowerCase().includes(q);
+        const inOptions = Object.values(item.options).some(opt => opt.toLowerCase().includes(q));
+        return inQuestion || inOptions;
+      });
+
+      if (state.mode === 'quiz') {
+        const rankMap = new Map();
+        state.quizQuestionOrder.forEach((id, idx) => rankMap.set(id, idx));
+        return matched.slice().sort((a, b) => (rankMap.get(a.id) ?? 0) - (rankMap.get(b.id) ?? 0));
+      }
+
+      return matched;
+    }
+
+    function renderTopicTabs() {
+      const tabsEl = document.getElementById('topicTabs');
+      tabsEl.innerHTML = '';
+
+      TOPICS.forEach(t => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = !state.onlyWrongQuizIds && String(state.selectedTopic) === String(t.id);
+        btn.className = `topic-tab${isActive ? ' active' : ''}`;
+        btn.textContent = t.name;
+        btn.addEventListener('click', () => {
+          state.selectedTopic = t.id;
+          state.onlyWrongQuizIds = null;
+          if (state.mode === 'quiz') {
+            state.userAnswers = {};
+            randomizeQuiz();
+          }
+          renderAll();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderLevelPills() {
+      document.querySelectorAll('#levelPills .level-btn').forEach(btn => {
+        const lvl = btn.getAttribute('data-level');
+        const isActive = !state.onlyWrongQuizIds && String(state.selectedLevel) === String(lvl);
+        btn.classList.toggle('active', isActive);
+      });
+    }
+
+    function renderQuizStats(filteredList) {
+      const statsBar = document.getElementById('quizStatsBar');
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      const wrongBanner = document.getElementById('wrongModeBanner');
+
+      if (state.mode !== 'quiz') {
+        statsBar.classList.add('hidden');
+        wrongBanner.classList.add('hidden');
+        return;
+      }
+
+      statsBar.classList.remove('hidden');
+      wrongBanner.classList.toggle('hidden', !state.onlyWrongQuizIds);
+
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      filteredList.forEach(item => {
+        const chosen = state.userAnswers[item.id];
+        if (chosen) {
+          answered++;
+          if (chosen === item.answer) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      const total = filteredList.length;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById('statAnswered').textContent = `${answered}/${total}`;
+      document.getElementById('statCorrect').textContent = String(correct);
+      document.getElementById('statWrong').textContent = String(wrong);
+      document.getElementById('statRate').textContent = `${accuracy}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      retryWrongBtn.textContent = `Ôn lại các câu làm sai (${wrong})`;
+      retryWrongBtn.disabled = wrong === 0;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const countText = document.getElementById('resultCountText');
+      const searchWrap = document.getElementById('searchWrap');
+
+      searchWrap.classList.toggle('hidden', state.mode === 'quiz');
+
+      const list = getFilteredQuestions();
+      renderQuizStats(list);
+
+      const modeLabel = state.mode === 'review' ? 'Ôn tập (Xem đáp án)' : 'Luyện thi (Ngẫu nhiên)';
+      countText.textContent = `Hiển thị ${list.length} câu hỏi • ${modeLabel}`;
+
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      list.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'q-card';
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+
+        const badgesDiv = document.createElement('div');
+        badgesDiv.className = 'q-badges';
+
+        const badge = document.createElement('span');
+        badge.className = 'q-badge';
+        badge.textContent = item.topicLabel;
+
+        const levelBadge = document.createElement('span');
+        levelBadge.className = 'q-level';
+        levelBadge.textContent = `Mức độ ${item.level}`;
+
+        badgesDiv.appendChild(badge);
+        badgesDiv.appendChild(levelBadge);
+
+        const indexTag = document.createElement('span');
+        indexTag.className = 'q-index';
+        indexTag.textContent = `#${idx + 1}`;
+
+        header.appendChild(badgesDiv);
+        header.appendChild(indexTag);
+
+        const title = document.createElement('h2');
+        title.className = 'q-title';
+
+        const qNumSpan = document.createElement('span');
+        qNumSpan.className = 'q-num';
+        qNumSpan.textContent = `${item.qNum}:`;
+
+        title.appendChild(qNumSpan);
+        title.appendChild(document.createTextNode(` ${item.question}`));
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
+
+        const optionKeysInDisplayOrder =
+          state.mode === 'quiz'
+            ? (state.quizOptionOrders[item.id] || LETTERS)
+            : LETTERS;
+
+        const chosenOriginalKey = state.userAnswers[item.id] || null;
+        const correctAnswerText = item.options[item.answer];
+
+        optionKeysInDisplayOrder.forEach((originalKey, displayIdx) => {
+          const displayLetter = LETTERS[displayIdx];
+          const optionText = item.options[originalKey];
+          const isCorrectOption = originalKey === item.answer || optionText === correctAnswerText;
+          const isChosenOption = originalKey === chosenOriginalKey;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'opt-letter';
+          letterSpan.textContent = displayLetter;
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'opt-text';
+          textSpan.textContent = optionText;
+
+          const tagSpan = document.createElement('span');
+          tagSpan.className = 'opt-tag';
+
+          if (state.mode === 'review') {
+            btn.disabled = true;
+            if (isCorrectOption) {
+              btn.classList.add('correct');
+              tagSpan.textContent = 'Đáp án đúng';
+            } else {
+              btn.classList.add('dimmed');
+            }
+          } else {
+            if (!chosenOriginalKey) {
+              btn.classList.add('interactive');
+              btn.addEventListener('click', () => {
+                state.userAnswers[item.id] = originalKey;
+                renderQuestions();
+              });
+            } else {
+              btn.disabled = true;
+              if (isCorrectOption) {
+                btn.classList.add('correct');
+                tagSpan.textContent = 'Đáp án đúng';
+              } else if (isChosenOption) {
+                btn.classList.add('wrong');
+                tagSpan.textContent = 'Bạn chọn sai';
+              } else {
+                btn.classList.add('dimmed');
+              }
+            }
+          }
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          if (tagSpan.textContent) {
+            btn.appendChild(tagSpan);
+          }
+
+          optionsDiv.appendChild(btn);
+        });
+
+        card.appendChild(header);
+        card.appendChild(title);
+        card.appendChild(optionsDiv);
+        container.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderTopicTabs();
+      renderLevelPills();
+      renderQuestions();
+    }
+
+    // =========================================================================
+    // SỰ KIỆN ĐIỀU KHIỂN
+    // =========================================================================
+    document.getElementById('modeReviewBtn').addEventListener('click', () => {
+      state.mode = 'review';
+      state.onlyWrongQuizIds = null;
+      document.getElementById('modeReviewBtn').classList.add('active');
+      document.getElementById('modeQuizBtn').classList.remove('active');
+      renderAll();
+    });
+
+    document.getElementById('modeQuizBtn').addEventListener('click', () => {
+      state.mode = 'quiz';
+      state.onlyWrongQuizIds = null;
+      state.userAnswers = {};
+      document.getElementById('modeQuizBtn').classList.add('active');
+      document.getElementById('modeReviewBtn').classList.remove('active');
+      randomizeQuiz();
+      renderAll();
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+    });
+
+    document.querySelectorAll('#levelPills .level-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedLevel = btn.getAttribute('data-level');
+        state.onlyWrongQuizIds = null;
+        if (state.mode === 'quiz') {
+          state.userAnswers = {};
+          randomizeQuiz();
+        }
+        renderAll();
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+      renderQuestions();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderQuestions();
+    });
+
+    document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
+      state.onlyWrongQuizIds = null;
+      state.userAnswers = {};
+      randomizeQuiz();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('retryWrongBtn').addEventListener('click', () => {
+      const currentList = getFilteredQuestions();
+      const wrongIds = currentList
+        .filter(item => state.userAnswers[item.id] && state.userAnswers[item.id] !== item.answer)
+        .map(item => item.id);
+
+      if (wrongIds.length === 0) return;
+
+      state.onlyWrongQuizIds = new Set(wrongIds);
+      state.userAnswers = {};
+      randomizeQuiz(wrongIds);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      state.selectedTopic = 'all';
+      state.selectedLevel = 'all';
+      state.onlyWrongQuizIds = null;
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      if (state.mode === 'quiz') {
+        state.userAnswers = {};
+        randomizeQuiz();
+      }
+      renderAll();
+    });
+
+    // Khởi chạy ứng dụng
+    randomizeQuiz();
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
